@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131d">
+  <meta name="description" content="miraOCR: dependency-free C++17 barcode and QR scanner with multi-code detection, predictive video tracking, and local browser AR overlays.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="miraOCR — codes in context">
+  <meta property="og:description" content="Multi-code scanning and video AR overlays in C++17, with no third-party libraries.">
+  <link rel="canonical" href="https://umeglio.github.io/miraOCR/en/">
+  <link rel="alternate" hreflang="it" href="../">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <title>miraOCR — barcode scanning and augmented reality</title>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="miraOCR, home page"><span class="brand-mark" aria-hidden="true"></span><span>mira<b>OCR</b></span></a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#workflow">How it works</a>
+        <a href="#build">Build</a>
+        <a href="#evidence">Results</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <div class="language-switch" role="group" aria-label="Language"><a href="../" lang="it" hreflang="it" aria-label="Leggi in italiano">IT</a><span aria-current="page">EN</span></div>
+        <a class="github-link" href="https://github.com/umeglio/miraOCR">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero shell" aria-labelledby="title">
+      <div class="hero-copy">
+        <span class="eyebrow">Open source · C++17 · BSD-3-Clause</span>
+        <h1 id="title">Read every code.<em>Follow every frame.</em></h1>
+        <p class="hero-lede">miraOCR reads barcodes and QR codes from still images or video frames. It returns each symbol's text and position, with predictive sessions for augmented reality overlays. Integrate the two C++ files without third-party libraries.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/umeglio/miraOCR">Explore source <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/umeglio/miraOCR/archive/refs/heads/main.zip">Download ZIP <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-note">This site is static. Run the local C++ demo to use your camera.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="camera-card" aria-hidden="true">
+          <div class="camera-top"><span><i class="live-dot"></i>miraOCR / AR preview</span><span>FRAME 0042</span></div>
+          <div class="camera-scene">
+            <div class="paper paper-a"></div>
+            <div class="paper paper-b"></div>
+            <div class="bars bars-a"></div>
+            <div class="bars bars-b"></div>
+            <div class="qr-art"><i class="finder finder-one"></i><i class="finder finder-two"></i><i class="finder finder-three"></i></div>
+            <div class="detect-frame detect-a"><span>EAN-13 · 5901234…</span></div>
+            <div class="detect-frame detect-b"><span>QR · miraOCR</span></div>
+            <div class="detect-frame detect-c"><span>Code 128 · AB</span></div>
+          </div>
+          <div class="camera-bottom"><span>3 symbols / 1 frame</span><span>predictive overlay</span></div>
+        </div>
+        <p class="visual-caption">Interface illustration, not a live scan.</p>
+      </div>
+    </section>
+
+    <div class="metric-strip">
+      <div class="shell metrics">
+        <div class="metric"><strong>07</strong><span>supported code formats</span></div>
+        <div class="metric"><strong>02</strong><span>C++ files to integrate</span></div>
+        <div class="metric"><strong>00</strong><span>third-party scanner libraries</span></div>
+      </div>
+    </div>
+
+    <section class="section shell" id="features" aria-labelledby="features-title">
+      <div class="section-heading">
+        <span class="section-kicker">The engine</span>
+        <h2 id="features-title">From one code to the whole scene.</h2>
+        <p>A C++17 API that reads symbols and positions directly from pixels, with a separate path for continuous video frames.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01 / MULTI-CODE</span><h3>One frame, many symbols</h3><p>EAN, UPC, Code 128, Code 39, and QR in a single image. Multi-code scanning also preserves matching symbols in different locations.</p></article>
+        <article class="feature-card"><span class="feature-number">02 / VIDEO</span><h3>Overlays that follow</h3><p>PredictiveArSession separates current-frame detections from stable tracks, predicts likely regions, and periodically refreshes the full frame.</p></article>
+        <article class="feature-card"><span class="feature-number">03 / INTEGRATION</span><h3>Two files, your control</h3><p>Pass Gray8, RGB24, or RGBA32 frames. The standalone header and source need no ZXing, OpenCV, CDN, or network service.</p></article>
+      </div>
+      <div class="format-list" aria-label="Supported formats">
+        <span>EAN-13</span><span>EAN-8</span><span>UPC-A</span><span>UPC-E</span><span>Code 128</span><span>Code 39</span><span>QR Model 2</span>
+      </div>
+    </section>
+
+    <section class="section workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="shell workflow-grid">
+        <div class="workflow-copy">
+          <span class="section-kicker">From pixels to overlays</span>
+          <h2 id="workflow-title">A pipeline you can understand and control.</h2>
+          <p>The C++ library does not open the camera: your application supplies pixels. The browser demo captures frames and draws the labels.</p>
+          <ol class="workflow-list">
+            <li><span class="step">01</span><div><strong>Pass a frame</strong><p>Provide the buffer, dimensions, stride, and pixel format.</p></div></li>
+            <li><span class="step">02</span><div><strong>Read the codes</strong><p>The decoder searches multiple formats and returns text and normalized boxes.</p></div></li>
+            <li><span class="step">03</span><div><strong>Draw the scene</strong><p>Use AR tracks for overlays and current detections for actions.</p></div></li>
+          </ol>
+        </div>
+        <div class="code-window" aria-label="C++ AR scanning example">
+          <div class="code-title"><span>miraOCR.hpp / C++17</span><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <pre><code><span class="comment">// Keep one session per camera.</span>
+<span class="type">miraOCR::PredictiveArSession</span> session;
+<span class="type">miraOCR::ScanOptions</span> options;
+options.mode = miraOCR::Mode::AugmentedReality;
+
+<span class="comment">// Your app supplies frame and timestamp_ms.</span>
+auto result = session.process(
+    frame, timestamp_ms, options);
+
+for (const auto&amp; code : result.<span class="property">detections</span>) {
+    <span class="comment">// Decoded in the current frame.</span>
+}
+for (const auto&amp; code : result.<span class="property">tracks</span>) {
+    <span class="comment">// Draw code.box and code.text.</span>
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="ar-band" aria-labelledby="ar-title">
+      <div class="shell band-card">
+        <div class="band-copy">
+          <span class="section-kicker">Local demo</span>
+          <h2 id="ar-title">Camera, labels, recorded video.</h2>
+          <p>The HTML page uses native browser APIs to capture frames, draw boxes, and record video with overlays. The C++ server stays on your computer.</p>
+        </div>
+        <a class="button secondary" href="https://github.com/umeglio/miraOCR/blob/main/web/README.md">AR demo guide <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section shell build-section" id="build" aria-labelledby="build-title">
+      <div class="section-heading">
+        <span class="section-kicker">Getting started</span>
+        <h2 id="build-title">Build wherever you like.</h2>
+        <p>No fixed project path. Open a terminal in the project directory; the setup scripts install build tools only.</p>
+      </div>
+      <div class="build-grid">
+        <div class="build-card"><h3>Windows</h3><p>PowerShell sets up MSYS2 UCRT64, GCC, CMake, and Ninja.</p><pre><code>.\tools\setup_build_windows.ps1 -Install</code></pre></div>
+        <div class="build-card"><h3>Linux and macOS</h3><p>Uses available package managers. On macOS, Apple tools require an interactive confirmation.</p><pre><code>bash ./tools/setup_build_unix.sh --install</code></pre></div>
+      </div>
+      <div class="build-card build-common"><h3>CMake build</h3><p>Run from the project root on any supported platform when CMake and Ninja are available.</p><pre><code>cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure</code></pre></div>
+      <p class="build-note">On macOS without Homebrew or MacPorts, after installing Apple Command Line Tools you can <a href="https://github.com/umeglio/miraOCR/blob/main/UTILIZZO.md">build directly</a> with the C++17 compiler. Both scripts offer check and dry-run modes.</p>
+    </section>
+
+    <section class="section evidence" id="evidence" aria-labelledby="evidence-title">
+      <div class="shell evidence-grid">
+        <div class="section-heading">
+          <span class="section-kicker">Measured performance</span>
+          <h2 id="evidence-title">Reproducible numbers. Clear limits.</h2>
+          <p>In the controlled ZXing-C++ comparison, both scanners read all 21 synthetic scenarios correctly. The 4× speed target is reached in many cases, but not every case.</p>
+          <p class="evidence-note">The selected photo set needs <code>thorough_photo</code> for 15/15 exact miraOCR reads; none of the 29 photo comparisons reaches 4×. <a href="https://github.com/umeglio/miraOCR/blob/main/CONFRONTO_ZXING.md">Method and comparison data ↗</a></p>
+        </div>
+        <div class="evidence-numbers">
+          <div class="evidence-stat"><strong>19/21</strong><span>synthetic cases ≥4× at p50</span></div>
+          <div class="evidence-stat"><strong>17/21</strong><span>synthetic cases ≥4× at p95</span></div>
+          <div class="evidence-stat"><strong>21/21</strong><span>synthetic cases decoded exactly</span></div>
+          <div class="evidence-stat"><strong>15/15</strong><span>sample photos in thorough mode</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="resources" aria-labelledby="resources-title">
+      <div class="section-heading">
+        <span class="section-kicker">Start here</span>
+        <h2 id="resources-title">Source, integration, evidence.</h2>
+        <p>The complete engine is in the repository. This GitHub Pages site is a product overview; use the local demo or integrate the library to scan codes.</p>
+      </div>
+      <div class="resources-grid">
+        <a class="resource-card" href="https://github.com/umeglio/miraOCR"><span>REPOSITORY <span class="arrow" aria-hidden="true">↗</span></span><strong>miraOCR source</strong><p>C++17 engine, HTML demo, build scripts, and license.</p></a>
+        <a class="resource-card" href="https://github.com/umeglio/miraOCR/blob/main/README.md"><span>GUIDE <span class="arrow" aria-hidden="true">↗</span></span><strong>Integrate it</strong><p>English README and links to the detailed Italian C++ guide.</p></a>
+        <a class="resource-card" href="https://github.com/umeglio/miraOCR/tree/main/benchmarks"><span>DATA <span class="arrow" aria-hidden="true">↗</span></span><strong>Reproducible benchmarks</strong><p>Comparison CSV files and methods in the repository.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 Umberto Meglio · BSD-3-Clause · Typography <a href="https://github.com/umeglio/miraFONT">miraFONT</a> (<a href="../assets/fonts/LICENSE">CC0</a>)</p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://github.com/umeglio/miraOCR">GitHub</a>
+        <a href="https://github.com/umeglio/miraOCR/blob/main/LICENSE">License</a>
+        <a href="../" lang="it" hreflang="it">Italiano</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

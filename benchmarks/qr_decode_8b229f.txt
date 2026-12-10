@@ -1,0 +1,5 @@
+QR Model 2: solo decode_qr_modules; frame gia campionato; 5 round a caldo
+v1-M 21x21 iterazioni/round=10000 min_us=3.533 mediana_us=3.543 max_us=3.705
+v10-Q 57x57 iterazioni/round=2000 min_us=47.102 mediana_us=47.170 max_us=55.808
+v40-H 177x177 iterazioni/round=100 min_us=583.324 mediana_us=588.982 max_us=594.082
+checksum=820300

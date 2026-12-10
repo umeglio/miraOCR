@@ -1,0 +1,4 @@
+# miraOCR video; timestamp=2026-12-10 14:55:09+01:00; gray8=1280x720; distinct_frames=120; sequence=EAN+QR|+Code128@40|QR gone@80; rounds=8; warmup_rounds=2; order=ABBA_by_round; timing=public_process_call; quality=pred.detections_vs_full_scanner_not_tracks; no_image_result_cache
+engine,rounds,samples,min_ms,p50_ms,p95_ms,mean_ms,accurate_detections,full_scans,roi_scans,first_new_code_frame,first_mismatch_frame,checksum
+ArSession_full,8,960,2.589000,2.836100,6.356100,3.943908,-1,960,0,-1,-1,8638598290335526672
+PredictiveArSession,8,960,0.676100,1.109200,4.680200,1.642346,960,208,752,40,-1,8232385657216468992
